@@ -36,7 +36,7 @@ article a{margin-top:16px;font-weight:600}
 <label><span lang="es">¿Qué necesitas?</span><span lang="en">What do you need?</span><select id="service"><option>Cotizador / Quote generator</option><option>Calculadora / Pricing calculator</option><option>Otro proyecto / Other project</option></select></label>
 <label><span lang="es">Describe un pedido de ejemplo, la fórmula y el resultado esperado. Omite datos personales.</span><span lang="en">Describe a sample order, the formula and the expected result. Leave out personal data.</span><textarea id="example" rows="4" maxlength="1500"></textarea></label>
 <p><span lang="es">Copia tu consulta y pégala en el chat donde nos encontraste. No se envía ni guarda desde esta web.</span><span lang="en">Copy your brief and paste it in the chat where you found us. This site does not submit or store your information.</span></p>
-<button id="copy"><span lang="es">Copiar consulta</span><span lang="en">Copy brief</span></button>
+<button id="copy"><span lang="es">Copiar consulta</span><span lang="en">Copy brief</span></button> <button id="whatsapp" type="button"><span lang="es">Escribir por WhatsApp</span><span lang="en">Chat on WhatsApp</span></button>
 
 <p id="status" role="status"></p><textarea id="manual" aria-label="Texto / Text" hidden readonly rows="5"></textarea></div></footer></main>
 <script>
@@ -51,6 +51,7 @@ function draw(){
 get('toggle').onclick=()=>{let en=document.documentElement.lang==='es';document.documentElement.lang=en?'en':'es';get('toggle').textContent=en?'Español':'English';draw()}
 get('reset').onclick=()=>{ids.forEach((id,i)=>get(id).value=[2,1,1,30][i]);draw()}
 
+get('whatsapp').onclick=()=>{const es=document.documentElement.lang==='es';const msg=es?'Hola, Hebrón. Quiero consultar sobre sus servicios.':'Hello, Hebrón. I would like to ask about your services.';window.open('https://wa.me/59175010251?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')}
 get('copy').onclick=async()=>{
  const es=document.documentElement.lang==='es',msg=get('example').value.trim()
  get('manual').hidden=true
@@ -63,3 +64,5 @@ document.oninput=draw;draw()
 if(location.hash==='#en')get('toggle').click()
 
 </script></html>
+
+
