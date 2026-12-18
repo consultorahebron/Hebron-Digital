@@ -1,0 +1,65 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Cotizadores y calculadoras a medida para comercios y reposterías. Demos interactivas de HEBRÓN Digital."><link rel="icon" href="logo.png"><title>HEBRÓN Digital · Portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111310;color:#f8f5e9;font:17px/1.55 Arial}main{width:min(1140px,92%);margin:auto}nav,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid #ffffff30;padding:22px 0}img{width:49px;border-radius:12px;vertical-align:middle;margin-right:12px}nav b,small{letter-spacing:.13em}small{font-size:12px;font-weight:bold}nav button,button{border:1px solid #938463;background:none;border-radius:32px;padding:10px 18px;color:inherit;font:inherit;cursor:pointer}button:hover{background:#f4d071;color:#151613}header{padding:54px 0 34px}header small,footer b{color:#f4d071}h1,h2,output{font:normal clamp(42px,6vw,78px)/1.04 Georgia;margin:15px 0}h1{max-width:930px;letter-spacing:-.035em}p{max-width:66ch}header p{color:#cdcfc6}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr));gap:20px}article{background:#f6f2e7;color:#161913;padding:clamp(20px,3vw,35px);border-radius:22px;display:flex;flex-direction:column}article+article{background:#f4d071}h2{font-size:36px;margin-bottom:0}label{margin:9px 0 0}input{display:block;width:100%;accent-color:#184c41;margin:12px 0}em{float:right;font-style:normal;font-weight:bold}output{display:block;font-size:42px}article div{margin-top:auto;padding-top:18px;border-top:1px solid #1113}article p{font-size:16px}footer{margin:30px 0 50px}footer p{margin:6px 0}html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none}@media print{button{display:none}body{background:white;color:black}header{padding:10px 0}header p,header small,footer b{color:black}section{grid-template-columns:1fr 1fr}input{display:none}h1{font-size:36px}article{padding:12px}h2{font-size:24px}}
+
+a{color:inherit;text-underline-offset:4px}
+nav a{color:#f4d071;margin-left:auto}
+#brief{background:#21231e;border-radius:22px;padding:clamp(16px,4vw,38px);margin-top:28px}
+#brief h2{margin:0 0 15px}
+#brief label{display:block;float:none}
+textarea,select{width:100%;border:1px solid #767665;border-radius:10px;padding:13px;font:inherit;color:#fffaf0;background:#151712;margin-top:5px}
+textarea{resize:vertical}
+#copy{background:#f4d071;color:#161811;font-weight:bold}
+#status{color:#f4d071}
+article a{margin-top:16px;font-weight:600}
+@media print{#brief,nav a,article a{display:none}}
+</style><main>
+<nav><b><img src="logo.png" alt="">HEBRÓN Digital</b><a href="#brief"><span lang="es">Preparar consulta</span><span lang="en">Project brief</span></a><button id="toggle">English</button></nav>
+<header><small>01 — 02 &nbsp; / &nbsp; <span lang="es">PROTOTIPOS INTERACTIVOS</span><span lang="en">INTERACTIVE PROTOTYPES</span></small>
+<h1 lang="es">De tus reglas de precios a una herramienta a medida.</h1><h1 lang="en">Your pricing rules, built into a custom tool.</h1>
+<p lang="es">Prueba dos ejemplos propios con datos ficticios. Mueve los controles para comprobar cómo cambia el resultado. Ambos funcionan sin conexión.</p><p lang="en">Try two original demos with sample data. Move the sliders to see each calculation change. Both work offline.</p></header>
+<section id="demos"><article><small>01 / <span lang="es">COMERCIO</span><span lang="en">RETAIL</span></small>
+<h2 lang="es">Cotizador de pedidos</h2><h2 lang="en">Order quotes</h2>
+<p lang="es">Ajusta el pedido de una tienda de tecnología. Los importes excluyen impuestos y envío.</p><p lang="en">Adjust a tech store order. Prices exclude tax and shipping.</p>
+<label><em id="n1"></em><span lang="es">Teclados</span><span lang="en">Keyboards</span> · $35<input id="k" type="range" min="0" max="20" value="2"></label>
+<label><em id="n2"></em><span lang="es">Ratones</span><span lang="en">Mice</span> · $14.90<input id="m" type="range" min="0" max="20" value="1"></label>
+<div><span lang="es">Total del pedido</span><span lang="en">Order total</span><output id="total"></output></div><a lang="es" href="cotizador.html">Probar un pedido por código →</a><a lang="en" href="quote.html">Try a catalog order →</a></article>
+<article><small>02 / <span lang="es">REPOSTERÍA</span><span lang="en">BAKING</span></small>
+<h2 lang="es">Precio por porción</h2><h2 lang="en">Price per serving</h2>
+<p lang="es">12 porciones, $8,40 en costos fijos del lote y $6 por hora. Sin comisiones ni impuestos. Redondeo al centavo superior.</p><p lang="en">12 servings, $8.40 in fixed batch costs and $6 per hour. No fees or taxes. Rounded up to the next cent.</p>
+<label><em id="n3"></em><span lang="es">Horas de trabajo</span><span lang="en">Labor hours</span><input id="h" type="range" min="0" max="6" step="0.5" value="1"></label>
+<label><em id="n4"></em><span lang="es">Margen sobre venta</span><span lang="en">Target margin</span><input id="margin" type="range" min="0" max="90" value="30"></label>
+<div><span lang="es">Precio sugerido</span><span lang="en">Suggested price</span><output id="unit"></output></div><a lang="es" href="costeo.html">Probar con otros costos →</a><a lang="en" href="pricing.html">Try other costs →</a></article></section>
+<footer><div class="line"><b lang="es">¿Qué cálculo repites cada día?</b><b lang="en">What calculation do you repeat every day?</b><button id="reset"><span lang="es">Restablecer ejemplos</span><span lang="en">Reset examples</span></button></div>
+<p lang="es">Envíame un ejemplo sin datos personales, la regla que aplicas y el resultado esperado. Te propondré un alcance y una forma de comprobarlo antes de empezar.</p><p lang="en">Send me an anonymized example, your pricing rule and the expected result. I’ll propose a scope and acceptance test before we start.</p><p><a href="mailto:haroldpruebaspiloto@gmail.com">haroldpruebaspiloto@gmail.com</a></p>
+<div id="brief"><h2><span lang="es">Cuéntame tu caso</span><span lang="en">Tell me about your project</span></h2>
+<label><span lang="es">¿Qué necesitas?</span><span lang="en">What do you need?</span><select id="service"><option>Cotizador / Quote generator</option><option>Calculadora / Pricing calculator</option><option>Otro proyecto / Other project</option></select></label>
+<label><span lang="es">Describe un pedido de ejemplo, la fórmula y el resultado esperado. Omite datos personales.</span><span lang="en">Describe a sample order, the formula and the expected result. Leave out personal data.</span><textarea id="example" rows="4" maxlength="1500"></textarea></label>
+<p><span lang="es">Copia tu consulta y pégala en el chat donde nos encontraste. No se envía ni guarda desde esta web.</span><span lang="en">Copy your brief and paste it in the chat where you found us. This site does not submit or store your information.</span></p>
+<button id="copy"><span lang="es">Copiar consulta</span><span lang="en">Copy brief</span></button>
+
+<p id="status" role="status"></p><textarea id="manual" aria-label="Texto / Text" hidden readonly rows="5"></textarea></div></footer></main>
+<script>
+const get=id=>document.getElementById(id),ids=['k','m','h','margin']
+function draw(){
+ const [k,m,h,r]=ids.map(id=>Number(get(id).value))
+ const fmt=n=>'USD '+(n/100).toFixed(2).replace('.',document.documentElement.lang==='es'?',':'.')
+ ;[k,m,h,r+'%'].forEach((n,i)=>get('n'+(i+1)).textContent=n)
+ get('total').textContent=fmt(k*3500+m*1490)
+ get('unit').textContent=fmt(Math.ceil((840+600*h)*100/(12*(100-r))))
+}
+get('toggle').onclick=()=>{let en=document.documentElement.lang==='es';document.documentElement.lang=en?'en':'es';get('toggle').textContent=en?'Español':'English';draw()}
+get('reset').onclick=()=>{ids.forEach((id,i)=>get(id).value=[2,1,1,30][i]);draw()}
+
+get('copy').onclick=async()=>{
+ const es=document.documentElement.lang==='es',msg=get('example').value.trim()
+ get('manual').hidden=true
+ if(!msg){get('example').focus();get('status').textContent=es?'Añade un ejemplo.':'Add an example.';return}
+ const q=(es?'Hola, Hebrón. Me interesa este servicio. ':'Hello, I am interested in this service. ')+get('service').value+'\n'+msg
+ try{await navigator.clipboard.writeText(q);get('status').textContent=es?'Consulta copiada.':'Brief copied.'}
+ catch{get('manual').value=q;get('manual').hidden=false;get('manual').select();get('status').textContent=es?'Copia el texto seleccionado.':'Copy the selected text.'}
+}
+document.oninput=draw;draw()
+if(location.hash==='#en')get('toggle').click()
+
+</script></html>

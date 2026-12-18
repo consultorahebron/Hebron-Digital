@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quote generator · HEBRÓN</title><style>*{box-sizing:border-box}body{background:#141413;color:#faf7ee;font:17px/1.5 Arial;margin:0}main{max-width:1080px;margin:auto;padding:24px}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}nav{padding-bottom:16px;border-bottom:1px solid #46463f}nav b,small{letter-spacing:.13em}nav img{width:54px;vertical-align:middle;margin-right:16px}header{padding:38px 0}h1,h2{font:normal clamp(36px,5vw,62px)/1.08 Georgia;margin:10px 0}h2{font-size:30px}small,a{color:#f4d071}a{text-underline-offset:4px}p{max-width:65ch}section{background:#242421;padding:24px;border-radius:18px;margin-bottom:20px}.paper{background:#faf7ee;color:#151515}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}input,button,textarea,select{font:inherit;border-radius:9px;border:1px solid #79776f;padding:11px;max-width:100%}textarea{width:100%}button{background:#f4d071;color:#111;font-weight:bold;cursor:pointer}button:hover{background:white}button:disabled{opacity:.45;cursor:default}table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #9996;padding:12px 2px}td:last-child,th:last-child{text-align:right}.task{padding:14px 0;border-top:1px solid #ffffff26}.task input{width:20px;height:20px;accent-color:#f4d071}progress{accent-color:#f4d071;width:100%}#error{color:#ffb4a8}footer{font-size:14px;opacity:.8} @media print{body{background:white;color:black}main>*:not(.paper){display:none}.paper{background:white}}
+</style>
+<style>.back{color:inherit;text-underline-offset:4px}nav .back{color:#f4d071}header a.back{color:#fff}@media print{a.back{display:none}}</style><main><nav><b>HEBRÓN</b><a class="back" href="index.html#en">← HEBRÓN Digital</a></nav>
+<header><div><small>INTERACTIVE DEMO · RETAIL</small><h1>Turn an order into a quote</h1>Try the sample catalog. Edit the order to see prices update instantly.</div></header>
+<div class="grid"><section><h2>1. Catalog</h2><table><thead><tr><th>Code</th><th>Product</th><th>USD/unit</th></tr></thead><tbody id="products"></tbody></table></section>
+<section><h2>2. Order</h2><label for="order">Enter the code and quantity, one item per line.</label><textarea id="order" rows="3">T01 2
+M02 1</textarea><div id="error" role="alert"></div>Repeated product codes are combined.</section></div>
+<section class="paper"><b>HEBRÓN / SAMPLE QUOTE · DEMONSTRATION ONLY</b><h2>3. Quote</h2><table><thead><tr><th>Item</th><th>Qty</th><th>USD/unit</th><th>Amount</th></tr></thead><tbody id="lines"></tbody></table><h2 id="total" aria-live="polite"></h2>Illustrative USD prices. Check quantities before printing. Taxes and shipping excluded.</section>
+<button id="printBtn" onclick="window.print()">Print or save as PDF</button></main>
+<script>const catalog={T01:['Keyboard',3500],M02:['Mouse',1490],C03:['USB cable',750]}
+function quote(raw){
+ const items=new Map()
+ for(const line of raw.toUpperCase().trim().split(/\r?\n/)){
+  const match=line.trim().match(/^([A-Z]\d{2})\s+(\d{1,4})$/)
+  if(!match||!catalog[match[1]]||!Number(match[2]))throw Error('Check “'+line+'”. Use a catalog code and a whole quantity between 1 and 9999.')
+  const code=match[1],n=(items.get(code)||0)+Number(match[2])
+  if(n>9999)throw Error('Maximum 9999 units per product.')
+  items.set(code,n)
+ }
+ const rows=Array.from(items,([code,n])=>[catalog[code][0],n,catalog[code][1],n*catalog[code][1]])
+ return {rows,total:rows.reduce((s,r)=>s+r[3],0)}
+}
+if(typeof module!=='undefined')module.exports=quote
+</script><script>
+const by=id=>document.getElementById(id),bs=c=>(c/100).toFixed(2)
+function line(id,values){const tr=by(id).insertRow();for(const v of values)tr.insertCell().textContent=v}
+for(const [k,[name,p]] of Object.entries(catalog))line('products',[k,name,bs(p)])
+function update(){
+ by('lines').textContent=by('error').textContent=by('total').textContent=''
+ by('printBtn').disabled=true
+ try{const q=quote(by('order').value);for(const [name,n,p,t] of q.rows)line('lines',[name,n,bs(p),bs(t)])
+ by('total').textContent='Total USD '+bs(q.total);by('printBtn').disabled=false}
+ catch(e){by('error').textContent=e.message}
+}
+by('order').oninput=update;update()
+</script></html>
