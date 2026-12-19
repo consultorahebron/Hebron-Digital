@@ -51,7 +51,13 @@ function draw(){
 get('toggle').onclick=()=>{let en=document.documentElement.lang==='es';document.documentElement.lang=en?'en':'es';get('toggle').textContent=en?'Español':'English';draw()}
 get('reset').onclick=()=>{ids.forEach((id,i)=>get(id).value=[2,1,1,30][i]);draw()}
 
-get('whatsapp').onclick=()=>{const es=document.documentElement.lang==='es';const msg=es?'Hola, Hebrón. Quiero consultar sobre sus servicios.':'Hello, Hebrón. I would like to ask about your services.';window.open('https://wa.me/59175010251?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')}
+get('whatsapp').onclick=()=>{
+ const es=document.documentElement.lang==='es',example=get('example').value.trim()
+ const intro=es?'Hola, Hebrón. Quiero consultar sobre ':'Hello, Hebrón. I would like to ask about '
+ const service=get('service').value
+ const msg=intro+service+(example?'\\n'+example:'')
+ window.open('https://wa.me/59175010251?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')
+}
 get('copy').onclick=async()=>{
  const es=document.documentElement.lang==='es',msg=get('example').value.trim()
  get('manual').hidden=true
@@ -64,5 +70,6 @@ document.oninput=draw;draw()
 if(location.hash==='#en')get('toggle').click()
 
 </script></html>
+
 
 
